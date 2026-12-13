@@ -1,0 +1,19 @@
+[project]
+name = "rag-md-assistant"
+version = "0.1.0"
+description = "RAG over md documentation files of Agentic Coding tools"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv",
+    "netfree-unstrict-ssl",
+    "llama-index-core",
+    "llama-index-embeddings-cohere",
+    "llama-index-llms-cohere",
+    "llama-index-vector-stores-pinecone",
+    "pinecone",
+    "gradio",
+]
+
+[tool.uv]
+link-mode = "copy"
