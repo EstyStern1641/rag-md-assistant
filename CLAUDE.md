@@ -65,7 +65,7 @@
 - הותקן `llama-index-utils-workflow`. הקובץ `draw_workflow.py` יוצר את `docs/workflow.html` ואת `docs/workflow.mermaid`. ספריית pyvis יוצרת בכל הרצה תיקייה `lib/`, והיא נמצאת ב-`.gitignore`.
 - `README.md` נכתב מחדש בעברית, עם תרשים Mermaid מוטמע.
 
-**הצעדים הבאים:** commit, ואחר כך ריפו ציבורי ב-GitHub ו-push.
+**הפרויקט הוגש:** ריפו ציבורי https://github.com/EstyStern1641/rag-md-assistant (ענף `main`). כל דרישות המטלה הושלמו.
 
 ## הערות על הקוד
 
