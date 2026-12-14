@@ -2,7 +2,7 @@ import gradio as gr
 
 from rag_workflow import RAGWorkflow
 
-workflow = RAGWorkflow(timeout=60)
+workflow = RAGWorkflow(timeout=120)
 
 
 async def chat(message, history):

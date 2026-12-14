@@ -49,14 +49,27 @@
   3. `filter_nodes`: confidence נמוך, כלומר כל הקטעים מתחת ל-`CONFIDENCE_THRESHOLD` ← StopEvent.
   4. `synthesize`: מחזיר את התשובה.
 - **`agent.py`:** רק ממשק Gradio. קורא ל-`await workflow.run(query=message)`.
-- בסוף `rag_workflow.py` יש בדיקה ב-`if __name__ == "__main__":` (`uv run rag_workflow.py`).
 
-**הצעדים הבאים:**
-1. commit לשלב ב'.
-2. שלב ג': סכמת Pydantic, Structured Extraction ל-JSON, ו-Router.
-3. הגשה: תרשים זרימה של ה-Workflow (`draw_all_possible_flows` מ-`llama-index-utils-workflow`, שעוד לא מותקן), README, וריפו ציבורי.
+**שלב ג' הושלם:**
+- **`schema.py`:** סכמות Pydantic לנתונים: `Decision`, `Rule`, `ProjectWarning` (השם לא `Warning`, כדי לא להסתיר את המחלקה המובנית של Python; עם `severity` שיכול להיות `None`, כי ב-`warnings.md` יש רשומה בלי חומרה, ועם `resolved`). לכל סוג יש סכמה עוטפת: `DecisionList`, `RuleList`, `WarningList`. יש גם שתי סכמות לשאלה: `RecordFilter` (kind, tool, severity, resolved) ו-`Route` (semantic או structured).
+- **`extract.py`:** מריצים פעם אחת. לכל כלי ולכל סוג קובץ, `LLMTextCompletionProgram` עם הסכמה המתאימה. השדה `tool` נוסף בקוד, לפי התיקייה. הפלט נשמר ב-`data/records.json`: 13 החלטות, 8 כללים, 14 אזהרות.
+- **ב-`rag_workflow.py`:** צעד `route` אחרי `validate_input`. הוא שולח `SemanticQueryEvent` אל `retrieve`, או `StructuredQueryEvent` אל `structured_lookup`. הצעד `structured_lookup` עושה שלושה דברים: `extract_filter` (LLM) ← `filter_records` (קוד) ← תשובה עם `llm.achat` ו-`STRUCTURED_TEMPLATE`.
+- **דברים שגילינו על Cohere:**
+  - `structured_predict` (function calling) מחזיר מחרוזות במקום אובייקטים ברשימות מקוננות. לכן משתמשים ב-`LLMTextCompletionProgram`.
+  - `llm.complete`/`acomplete` נכשלים (404), כי Cohere הסירו את ה-Generate API. משתמשים ב-`achat` עם `ChatMessage`.
+  - במפתח Trial יש מגבלה של 20 קריאות לדקה. כל שאלה צורכת 2 עד 3 קריאות.
+- ב-Router יש בפרומפט 3 דוגמאות (few-shot). בלעדיהן, "תן לי את ההחלטות של Copilot" נותב ל-semantic.
+
+**הצעדים הבאים: הגשה.**
+1. commit לשלב ג'.
+2. תרשים זרימה של ה-Workflow (`draw_all_possible_flows` מ-`llama-index-utils-workflow`, שעוד לא מותקן).
+3. README מלא.
+4. ריפו ציבורי ב-GitHub ו-push.
 
 ## הערות על הקוד
+
+- **אין להריץ את `prepare.py` פעמיים בלי לנקות.** בכל הרצה נוצרים nodes עם מזהים חדשים, ולכן הקטעים ב-Pinecone יוכפלו. לפני הרצה חוזרת צריך למחוק את ה-namespace `workshop-management`.
+- נתיבי `data/records.json` מחושבים לפי `Path(__file__).parent`, כך שהקוד עובד מכל תיקייה.
 
 - `.env` מופיע ב-`.gitignore`, והמפתחות אף פעם לא עולים ל-GitHub.
 - ב-`pyproject.toml` מוגדר `[tool.uv] link-mode = "copy"`. NLTK מסרב לפתוח קבצים שהם hardlink, ו-uv יוצר hardlinks כברירת מחדל.

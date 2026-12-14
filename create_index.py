@@ -1,19 +1,20 @@
 import os
+
 from dotenv import load_dotenv
-load_dotenv()                      # טוען את המפתחות מקובץ .env
-
 from netfree_unstrict_ssl import unstrict_ssl
-unstrict_ssl()                     # כדי שהחיבור יעבוד עם NetFree
-
 from pinecone import Pinecone, ServerlessSpec
 
-pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])   # התחברות לחשבון
+load_dotenv()
+unstrict_ssl()
+
+# Run once: creates the Pinecone index that prepare.py fills
+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
 
 pc.create_index(
-    name="first",                  # שם האינדקס, אותו שם שמופיע ב-prepare.py
-    dimension=1024,                # גודל הווקטור ש-Cohere מחזירה
-    metric="cosine",               # איך מודדים דמיון בין וקטורים
-    spec=ServerlessSpec(cloud="aws", region="us-east-1"),  # חינמי, כמו שראית באתר
+    name="first",
+    dimension=1024,                # size of a Cohere embed-multilingual-v3.0 vector
+    metric="cosine",
+    spec=ServerlessSpec(cloud="aws", region="us-east-1"),
 )
 
-print("האינדקס נוצר!")
+print("Index 'first' created")

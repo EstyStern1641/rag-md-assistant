@@ -1,0 +1,259 @@
+{
+  "decisions": [
+    {
+      "date": "2026-12-12",
+      "topic": "ספריית UI: PrimeNG עם ערכת Aura",
+      "decision": "**הוחלט:** PrimeNG 22 עם ערכת הנושא `Aura` (`app.config.ts`).",
+      "reason": "**למה:** יש בה רכיבים מוכנים לטבלה (מיון, עימוד, סינון), דיאלוג, Toast ואישור מחיקה.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "פריסה: Bootstrap 5 בגרסת RTL",
+      "decision": "**הוחלט:** `bootstrap.rtl.min.css` משמש ל-grid ול-utilities בלבד.",
+      "reason": "**למה:** הממשק בעברית, וגרסת ה-RTL מטפלת בכיווניות באופן אוטומטי.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "טפסים: Reactive Forms",
+      "decision": "**הוחלט:** הטופס נבנה עם `FormBuilder` וולידציות מובנות.",
+      "reason": "**למה:** שליטה נוחה בוולידציה, ושימוש בטופס אחד גם להוספה וגם לעריכה.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "שמירת נתונים: בזיכרון בלבד",
+      "decision": "**הוחלט:** בשלב זה הסדנאות נשמרות במערך בתוך הקומפוננטה.",
+      "reason": "**בהמשך:** מעבר ל-Service ייעודי, ואחר כך ל-API.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "שדה התאריך בטופס הוא `Date` ולא מחרוזת",
+      "decision": "**הוחלט:** בטופס `date` מוגדר כ-`Date | null`, ובמודל `Workshop` הוא נשאר `string` (`yyyy-mm-dd`).",
+      "reason": "**למה:** `p-datepicker` עובד עם אובייקט `Date`. ההמרה מתבצעת בשני מקומות: `new Date(...)` ב-`openEditDialog`, ו-`toDateString` ב-`saveWorkshop`. **חלופה שנשקלה:** `toISOString()`. נדחתה כי היא ממירה ל-UTC, ובשעון ישראל התאריך עלול לזוז ביום אחורה.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "עדכון המערך בלי לשנות את הקיים (immutable)",
+      "decision": "**הוחלט:** הוספה, עריכה ומחיקה יוצרות מערך חדש: `[...arr, x]`, `map`, `filter`. לא משתמשים ב-`push` או `splice`.",
+      "reason": "**למה:** `p-table` מזהה שינוי לפי הפניה חדשה למערך, וכך הטבלה מתעדכנת בוודאות.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "מזהה (id) לסדנה חדשה",
+      "decision": "**הוחלט:** `Math.max(0, ...ids) + 1`.",
+      "reason": "**למה:** פשוט ומספיק לנתונים בזיכרון. ה-`0` מונע `-Infinity` כשהמערך ריק.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "סימון שדה לא תקין: `[invalid]` ידני",
+      "decision": "**הוחלט:** פונקציית עזר `isInvalid(field)` מחזירה `invalid && touched`, והתוצאה מועברת ל-`[invalid]` של כל רכיב PrimeNG.",
+      "reason": "**למה:** ב-PrimeNG 22 הצבע האדום (`p-invalid`) לא מופעל אוטומטית לפי מצב הטופס. **בנוסף:** מתחת לשדה מוצגת הודעת טקסט (`@if`), כדי שהשגיאה לא תסומן בצבע בלבד.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "חיפוש וניקוי באמצעות template reference",
+      "decision": "**הוחלט:** `#table` על הטבלה ו-`#searchInput` על שדה החיפוש. הקריאות `table.filterGlobal(...)` ו-`table.clear()` נעשות ישירות מה-HTML.",
+      "reason": "**למה:** אין צורך במשתנה או ב-`ViewChild` ב-TS. הניסוח קריא יותר מ-`$any($event.target).value` שבהוראות.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "מחיקה רק בתוך `accept`",
+      "decision": "**הוחלט:** `askToDelete` פותח `confirmationService.confirm`, והמחיקה מתבצעת רק בתוך `accept`. ב-`reject` מוצגת הודעת \"בוטל\".",
+      "reason": null,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "סינון סטטוס: `ngModel` ולא Reactive Forms",
+      "decision": "**הוחלט:** הסינון הוא שדה בודד שמחובר עם `[(ngModel)]` (`FormsModule`), והסינון עצמו מתבצע ב-`table.filter` של PrimeNG.",
+      "reason": "**למה:** שדה אחד בלי ולידציה לא מצדיק `FormGroup`. הסינון בטבלה שומר על עימוד ומיון, ולא יוצר מערך חדש. **חלופה שנשקלה:** getter שמחזיר מערך מסונן. נדחתה כי בכל רענון של המסך הוא יוצר מערך חדש, והטבלה עלולה להתאפס.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "הנתונים עוברים ל-`WorkshopService`",
+      "decision": "**הוחלט:** `WorkshopService` (`providedIn: 'root'`) מחזיק את רשימת הסדנאות ואת פעולות ההוספה, העדכון והמחיקה.",
+      "reason": "**למה:** הפרדת אחריות: הקומפוננטה מטפלת בתצוגה, וה-Service בנתונים. כך יהיה קל לעבור בעתיד ל-API או לשתף את הנתונים עם מסך נוסף. **פרטים:** הקומפוננטה ניגשת לנתונים דרך `get workshops()`, ולכן ה-HTML, `activeCount` ו-`inactiveCount` לא השתנו. **החלטה קודמת:** \"שמירת נתונים: בזיכרון בלבד\" עדיין נכונה. הנתונים עדיין בזיכרון, אבל עכשיו בתוך ה-Service.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "שימוש ב-WorkshopService וסינון סטטוס",
+      "decision": "- נבחר להשתמש ב-`WorkshopService` שמוגדר כ-root service כדי להפריד את פעולות המצב של הסדנאות מהקומפוננטה.\n- `App` ניגשת לנתונים דרך getter בשם `workshops`, כך שלמסך נשמר מקור אחסון יחיד ולשירות נשמרות פעולות ה-CRUD.\n- סינון סטטוס מיושם עם `p-select` ו-`ngModel`, תוך `table.filter(..., 'isActive', 'equals')`; ערך `all` מנקה את מסנן הסטטוס.\n- קטגוריות נשארות במפתחות אנגליים יציבים ותצוגתן בעברית מתבצעת דרך `getCategoryLabel`.",
+      "reason": null,
+      "tool": "copilot"
+    }
+  ],
+  "rules": [
+    {
+      "date": "2026-12-13",
+      "topic": "ממשק",
+      "rule": "- כל הכיתובים בעברית, RTL, ובלשון נקבה (\"בחרי קטגוריה\").\n- לכל שדה יש `label` שמחובר אליו (`for` ↔ `id`/`inputId`).\n- כפתור עם אייקון בלבד חייב `ariaLabel`.\n- שגיאה מוצגת גם בצבע וגם בטקסט.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "חלוקת אחריות בין הספריות",
+      "rule": "- **Bootstrap:** פריסה, grid, ריווח, flex ורספונסיביות.\n- **PrimeNG:** רכיבים (Table, Dialog, Button, Input, Select, Toast, ConfirmDialog).\n- **CSS מקומי (`app.css`):** התאמות קטנות בלבד.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "קוד",
+      "rule": "- כל רכיב PrimeNG מיובא ב-`imports` של הקומפוננטה (Standalone).\n- שירותים (`MessageService`, `ConfirmationService`) נרשמים ב-`providers` ומוזרקים עם `inject()`.\n- עדכון `workshops` נעשה תמיד במערך חדש (ראו `decisions.md`).\n- הודעות למשתמשת מוצגות ב-Toast, ומחיקה דורשת ConfirmDialog.\n- כשההוראות לא תואמות לגרסה המותקנת, בודקים את התיעוד של הגרסה או את `node_modules/primeng/types`.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "עבודה עם AI בפרויקט",
+      "rule": "- ה-AI מסביר, ואני כותבת. ה-AI לא משנה קוד בלי בקשה מפורשת.\n- כל שורה שנכנסת לפרויקט צריכה להיות כזו שאני יודעת להסביר.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "עיצוב קוד",
+      "rule": "- הזחות ורווחים מסודרים עם Prettier (`.prettierrc`): `npx prettier --write \"src/app/**/*.{ts,html}\"`, או Shift+Alt+F ב-VS Code.\n- Claude מסדר הזחות בעצמו, בלי לשאול. שינויי קוד אחרים מתבצעים רק בבקשה.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "נתונים",
+      "rule": "- הנתונים מנוהלים רק דרך `WorkshopService`. הקומפוננטה לא משנה את המערך ישירות.",
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "קובץ הוראות ל-Copilot",
+      "rule": "הוראות העבודה עבור Copilot נשמרות ב-`.github/copilot-instructions.md`. מידע ספציפי לשפות, פקודות או ארכיטקטורה מתועד שם ובקובצי `docs/` הרלוונטיים.",
+      "tool": "copilot"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "קטגוריות סדנה",
+      "rule": "ערכי הקטגוריה נשמרים במפתח אנגלי יציב והתווית מוצגת בעברית. הקטגוריות הקיימות הן `art`, `cooking`, `skills`, `sing`, `write` ו-`sport`.",
+      "tool": "copilot"
+    }
+  ],
+  "warnings": [
+    {
+      "date": "2026-12-12",
+      "topic": "הנתונים נמחקים ברענון",
+      "severity": "high",
+      "description": "הסדנאות נשמרות רק בזיכרון. כל רענון של הדף מחזיר את רשימת ברירת המחדל.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "אין בדיקות",
+      "severity": "medium",
+      "description": "הקובץ `src/app/app.spec.ts` ריק. לפני שינויים גדולים בקומפוננטה צריך להוסיף בדיקות.",
+      "resolved": true,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "פורמט תאריך",
+      "severity": "medium",
+      "description": "`date` נשמר כמחרוזת `yyyy-mm-dd`, אבל ה-DatePicker מציג `dd/mm/yy`. בשינוי פורמט צריך לעדכן גם את `toDateString` וגם את `openEditDialog`.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "התווית \"Invalid PrimeUI License\"",
+      "severity": "medium",
+      "description": "מגרסה 22, PrimeNG דורשת מפתח רישיון ומציגה תווית אדומה כשאין מפתח. התווית לא משפיעה על פעולת האתר. פתרון: רישיון Community חינמי (סטודנטים זכאים) ב-`providePrimeNG({ license: '...' })`, או גרסה 21. **לברר עם המורה** לפני ההגשה.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-06",
+      "topic": "שדה לא תקין לא נצבע אדום לבד",
+      "severity": "medium",
+      "description": "ב-PrimeNG 22 צריך להעביר `[invalid]` לכל רכיב. בשדה חדש בטופס צריך להוסיף גם `[invalid]=\"isInvalid('שם')\"`.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "שמות רכיבים שונים מההוראות",
+      "severity": "low",
+      "description": "<p-sortIcon> נקרא בגרסה 22 <p-sorticon>. עם השם הישן מתקבלת שגיאת \"is not a known element\". תבניות הטבלה נכתבות `#header` / `#body` / `#emptymessage` במקום `pTemplate=\"...\"`.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "אייקונים: אין `primeicons` CSS",
+      "severity": "medium",
+      "description": "מותקנת החבילה `@primeicons/angular`, שבה האייקונים הם קומפוננטות SVG (`<svg data-p-icon=\"pencil\">` עם import של `Pencil`). מחלקות כמו `pi pi-...` (למשל `icon` ב-`confirm`, או `icon=\"pi pi-...\"` בכפתור) **לא יוצגו**.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "החיפוש עובד על ערך הקטגוריה באנגלית",
+      "severity": "low",
+      "description": "`globalFilterFields` כולל `category`, שנשמר כ-`art`, `cooking` וכו'. אם תוצג תווית בעברית, חיפוש \"אומנות\" לא ימצא תוצאה.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "חריגה מ-budget ב-`ng build`",
+      "severity": "low",
+      "description": "הבנייה לפרודקשן נכשלת על גודל ה-bundle (1.4MB מול מגבלה של 1MB ב-`angular.json`). `ng serve` עובד כרגיל.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "יצירת Service בלי `--type=service`",
+      "severity": "medium",
+      "description": "ב-Angular 22 הפקודה `ng g service services/workshop` יוצרת מחלקה בשם `Workshop`, **אותו שם** כמו הממשק ב-`models/workshop.ts`. תמיד מוסיפים `--type=service`.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "אייקון דורש import כפול",
+      "severity": "low",
+      "description": "כל אייקון מ-`@primeicons/angular` צריך גם `import` בראש `app.ts` וגם להיות ברשימת `imports` של `@Component`. אם חסר אחד מהם, מתקבלת השגיאה `NG8002: Can't bind to 'size' since it isn't a known property of 'svg'`. `icon: 'pi pi-exclamation-triangle'` ב-`askToDelete` לא מוצג (אין `primeicons` CSS). אפשר להסיר אותו.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "הוראות Copilot לא מעודכנות",
+      "severity": "medium",
+      "description": "לפי `.github/copilot-instructions.md` אין Service ואסור להוסיף אחד. אחרי המעבר ל-`WorkshopService` זה כבר לא נכון. עד שההוראות יעודכנו, Copilot עלול להחזיר את המערך ל-`app.ts`. הוכנה הנחיה לעדכון (ראו `plan.md`).",
+      "resolved": true,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "עדכון: הוראות Copilot ובדיקות",
+      "severity": null,
+      "description": "Copilot עדכן את `.github/copilot-instructions.md` (Service, סינון סטטוס, אייקונים, `inactiveCount`, `getCategoryLabel`) ותיעד ב-`.github/docs/`. Copilot הוסיף בדיקות ל-`WorkshopService` (add / update / delete). `npx ng test --watch=false`: 2 קבצים, 5 בדיקות, כולן עוברות. נשאר: אין בדיקות לקומפוננטה `App` עצמה (דיאלוג, ולידציה, Toast). פער קטן: בהוראות של Copilot עדיין כתוב \"The main test spec is currently empty\", אף שכבר יש בו בדיקה.",
+      "resolved": false,
+      "tool": "claude-code"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "תקציב bundle בפרודקשן",
+      "severity": "medium",
+      "description": "בניית הפרודקשן חורגת מתקציב `1MB` בהגדרות הקיימות ב-`angular.json`; הפעלה מתקדמת לא מתחילה עד שהתקציב או גודל החבילה יתוקנו.",
+      "resolved": false,
+      "tool": "copilot"
+    }
+  ]
+}
