@@ -5,3 +5,6 @@ __pycache__/
 
 # מפתחות API - לא מעלים ל-GitHub!
 .env
+
+# Created by the HTML diagram library (pyvis) on every run
+lib/

@@ -60,11 +60,12 @@
   - במפתח Trial יש מגבלה של 20 קריאות לדקה. כל שאלה צורכת 2 עד 3 קריאות.
 - ב-Router יש בפרומפט 3 דוגמאות (few-shot). בלעדיהן, "תן לי את ההחלטות של Copilot" נותב ל-semantic.
 
-**הצעדים הבאים: הגשה.**
-1. commit לשלב ג'.
-2. תרשים זרימה של ה-Workflow (`draw_all_possible_flows` מ-`llama-index-utils-workflow`, שעוד לא מותקן).
-3. README מלא.
-4. ריפו ציבורי ב-GitHub ו-push.
+**הכנה להגשה:**
+- הנתיב לפרויקט ה-Angular עבר ל-`.env`, במשתנה `ANGULAR_PROJECT_PATH` (נקרא ב-`prepare.py` וב-`extract.py`). בריפו יש `.env.example`.
+- הותקן `llama-index-utils-workflow`. הקובץ `draw_workflow.py` יוצר את `docs/workflow.html` ואת `docs/workflow.mermaid`. ספריית pyvis יוצרת בכל הרצה תיקייה `lib/`, והיא נמצאת ב-`.gitignore`.
+- `README.md` נכתב מחדש בעברית, עם תרשים Mermaid מוטמע.
+
+**הצעדים הבאים:** commit, ואחר כך ריפו ציבורי ב-GitHub ו-push.
 
 ## הערות על הקוד
 

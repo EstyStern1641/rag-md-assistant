@@ -12,7 +12,7 @@ from llama_index.vector_stores.pinecone import PineconeVectorStore
 load_dotenv()
 unstrict_ssl()
 
-ANGULAR_PROJECT = Path(r"C:\Users\Brand New\Documents\יד לימודים\אנגולר\עבודות שלי\workshop-management")
+ANGULAR_PROJECT = Path(os.environ["ANGULAR_PROJECT_PATH"])
 DOC_NAMES = ["decisions.md", "rules.md", "warnings.md", "changelog.md", "plan.md"]
 
 

@@ -12,7 +12,7 @@ from schema import DecisionList, RuleList, WarningList
 load_dotenv()
 unstrict_ssl()
 
-ANGULAR_PROJECT = Path(r"C:\Users\Brand New\Documents\יד לימודים\אנגולר\עבודות שלי\workshop-management")
+ANGULAR_PROJECT = Path(os.environ["ANGULAR_PROJECT_PATH"])
 RECORDS_FILE = Path(__file__).parent / "data" / "records.json"
 
 TOOL_FOLDERS = {
